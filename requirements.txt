@@ -1,0 +1,5 @@
+# SMTP Send Client - Python CLI
+# Core functionality uses only Python standard library (no install needed).
+# Optional: install 'requests' for API provider support.
+
+requests>=2.28.0    # Optional: only needed for API provider sending (menu option 7)

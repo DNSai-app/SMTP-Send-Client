@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMTP Test - Newsletter Style</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color: #e5e7eb;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.1);">
+
+                    <!-- Dark Header -->
+                    <tr>
+                        <td style="padding: 40px; background-color: #1a1a2e; text-align: center;">
+                            <h1 style="margin: 0; font-size: 28px; color: #ffffff; font-weight: 700;">
+                                SMTP Send Client
+                            </h1>
+                            <p style="margin: 10px 0 0; font-size: 14px; color: #a5b4fc; letter-spacing: 2px; text-transform: uppercase;">
+                                Email Delivery Newsletter
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Lead Article -->
+                    <tr>
+                        <td style="padding: 30px 40px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <!-- Accent Bar -->
+                                    <td width="4" style="background-color: #667eea; border-radius: 2px;"></td>
+                                    <td style="padding-left: 16px;">
+                                        <h2 style="margin: 0 0 8px; font-size: 20px; color: #1a1a2e;">Your SMTP Server is Live</h2>
+                                        <p style="margin: 0; font-size: 14px; color: #6b7280; line-height: 1.6;">
+                                            This test email confirms that your SMTP server at
+                                            <strong>{{SMTP_HOST}}</strong> is accepting connections on port
+                                            <strong>{{SMTP_PORT}}</strong> with <strong>{{TLS_MODE}}</strong>
+                                            encryption. HTML rendering, inline CSS, and table-based layouts
+                                            are all rendering correctly in your email client.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Divider -->
+                    <tr>
+                        <td style="padding: 0 40px;">
+                            <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 0;">
+                        </td>
+                    </tr>
+
+                    <!-- Article: DNS Authentication -->
+                    <tr>
+                        <td style="padding: 30px 40px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td width="4" style="background-color: #10b981; border-radius: 2px;"></td>
+                                    <td style="padding-left: 16px;">
+                                        <h2 style="margin: 0 0 8px; font-size: 18px; color: #1a1a2e;">DNS Authentication Checklist</h2>
+                                        <p style="margin: 0 0 12px; font-size: 14px; color: #6b7280; line-height: 1.6;">
+                                            After confirming delivery, check your email headers for these critical authentication results:
+                                        </p>
+                                        <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                                            <tr>
+                                                <td style="padding: 8px 12px; background-color: #f0fdf4; border-radius: 4px; margin-bottom: 4px;">
+                                                    <span style="font-size: 13px; color: #059669; font-weight: 600;">SPF</span>
+                                                    <span style="font-size: 13px; color: #374151;"> &mdash; Sender Policy Framework validates your sending IP</span>
+                                                </td>
+                                            </tr>
+                                            <tr><td style="height: 4px;"></td></tr>
+                                            <tr>
+                                                <td style="padding: 8px 12px; background-color: #eff6ff; border-radius: 4px;">
+                                                    <span style="font-size: 13px; color: #2563eb; font-weight: 600;">DKIM</span>
+                                                    <span style="font-size: 13px; color: #374151;"> &mdash; DomainKeys proves message integrity via cryptographic signature</span>
+                                                </td>
+                                            </tr>
+                                            <tr><td style="height: 4px;"></td></tr>
+                                            <tr>
+                                                <td style="padding: 8px 12px; background-color: #fefce8; border-radius: 4px;">
+                                                    <span style="font-size: 13px; color: #ca8a04; font-weight: 600;">DMARC</span>
+                                                    <span style="font-size: 13px; color: #374151;"> &mdash; Policy alignment ties SPF and DKIM to your From domain</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Divider -->
+                    <tr>
+                        <td style="padding: 0 40px;">
+                            <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 0;">
+                        </td>
+                    </tr>
+
+                    <!-- Tool Spotlights -->
+                    <tr>
+                        <td style="padding: 30px 40px;">
+                            <h2 style="margin: 0 0 16px; font-size: 18px; color: #1a1a2e;">Helpful Tools</h2>
+                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td width="48%" style="padding: 16px; background-color: #f8f9fa; border-radius: 8px; vertical-align: top;">
+                                        <h4 style="margin: 0 0 6px; font-size: 14px; color: #1a1a2e;">MX Toolbox</h4>
+                                        <p style="margin: 0; font-size: 12px; color: #6b7280; line-height: 1.5;">
+                                            Check blacklists, DNS records, and mail server health at mxtoolbox.com
+                                        </p>
+                                    </td>
+                                    <td width="4%"></td>
+                                    <td width="48%" style="padding: 16px; background-color: #f8f9fa; border-radius: 8px; vertical-align: top;">
+                                        <h4 style="margin: 0 0 6px; font-size: 14px; color: #1a1a2e;">mail-tester.com</h4>
+                                        <p style="margin: 0; font-size: 12px; color: #6b7280; line-height: 1.5;">
+                                            Send a test email and get a deliverability score with actionable recommendations.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Test Details Footer -->
+                    <tr>
+                        <td style="padding: 20px 40px; background-color: #f8f9fa; border-top: 1px solid #e5e7eb;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="font-size: 12px; color: #9ca3af;">
+                                        <strong>Sent:</strong> {{DATETIME}}<br>
+                                        <strong>From:</strong> {{FROM_NAME}} &lt;{{FROM_EMAIL}}&gt;<br>
+                                        <strong>Server:</strong> {{SMTP_HOST}}:{{SMTP_PORT}}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 20px 40px 30px; text-align: center; background-color: #1a1a2e;">
+                            <p style="margin: 0; font-size: 12px; color: #9ca3af;">
+                                <a href="https://dnsai.com" style="color: #a5b4fc; text-decoration: none; font-weight: 600;">DNSai LLC</a>
+                                &nbsp;&mdash;&nbsp; SMTP Send Client
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

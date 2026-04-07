@@ -1,0 +1,64 @@
+SMTP Delivery & Authentication Test
+=====================================
+
+This is a comprehensive delivery test sent from SMTP Send Client.
+Use this message to verify your email delivery path, headers, and
+authentication records.
+
+Test Details:
+  Sent at:    {{DATETIME}}
+  From:       {{FROM_NAME}} <{{FROM_EMAIL}}>
+  To:         {{TO_EMAIL}}
+  SMTP Host:  {{SMTP_HOST}}
+  Port:       {{SMTP_PORT}}
+  TLS Mode:   {{TLS_MODE}}
+
+WHAT TO CHECK:
+--------------
+
+1. DELIVERY: Did this message arrive in Inbox or Spam/Junk?
+   - Inbox = Good! Your server reputation is healthy.
+   - Spam  = Check your authentication records (see below).
+
+2. HEADERS: View the full email headers to verify:
+   - The "Received" chain shows your expected server hops
+   - The "From" header matches your sender identity
+   - "Return-Path" matches your envelope sender
+
+3. SPF (Sender Policy Framework):
+   - Check: Does the header show "spf=pass"?
+   - Fix: Add a TXT record to your domain's DNS:
+     v=spf1 include:your-provider.com ~all
+   - Test: nslookup -type=txt yourdomain.com
+
+4. DKIM (DomainKeys Identified Mail):
+   - Check: Does the header show "dkim=pass"?
+   - Fix: Add the DKIM TXT record from your provider to DNS
+   - The selector is usually in the DKIM-Signature header
+
+5. DMARC (Domain-based Message Authentication):
+   - Check: Does the header show "dmarc=pass"?
+   - Fix: Add a TXT record at _dmarc.yourdomain.com:
+     v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com
+   - Start with p=none for monitoring, then tighten.
+
+TROUBLESHOOTING:
+----------------
+
+- Message not arriving?
+  → Check your SMTP server logs
+  → Verify port connectivity (telnet host port)
+  → Check if your IP is blacklisted: mxtoolbox.com/blacklists
+
+- Going to spam?
+  → Verify SPF, DKIM, and DMARC all pass
+  → Check your sender reputation: senderscore.org
+  → Ensure your reverse DNS (PTR record) matches
+
+- Bouncing?
+  → Read the bounce message for the SMTP error code
+  → Common: 550 (rejected), 553 (bad address), 554 (spam filter)
+
+---
+Sent using SMTP Send Client by DNSai LLC
+https://dnsai.com

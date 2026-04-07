@@ -1,0 +1,17 @@
+SMTP Connectivity Test
+======================
+
+This is a basic SMTP test message sent from SMTP Send Client.
+
+If you are reading this, your SMTP server is working correctly!
+
+Test Details:
+  Sent at:    {{DATETIME}}
+  From:       {{FROM_NAME}} <{{FROM_EMAIL}}>
+  To:         {{TO_EMAIL}}
+  SMTP Host:  {{SMTP_HOST}}
+  Port:       {{SMTP_PORT}}
+  TLS Mode:   {{TLS_MODE}}
+
+This message was sent using SMTP Send Client by DNSai LLC.
+https://dnsai.com

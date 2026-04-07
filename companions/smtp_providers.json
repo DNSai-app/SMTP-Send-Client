@@ -1,0 +1,143 @@
+{
+  "_description": "Common SMTP provider configurations. Use this as a reference when setting up your SMTP connection. Copy a provider's settings into your profile or enter them in the wizard.",
+  "_instructions": "Each entry has the host, recommended port, TLS mode, and helpful notes. You can add your own providers to this file.",
+
+  "providers": [
+    {
+      "name": "Gmail / Google Workspace",
+      "host": "smtp.gmail.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Requires App Password if 2FA is enabled. Go to myaccount.google.com → Security → App Passwords. Do NOT use your regular Gmail password."
+    },
+    {
+      "name": "Microsoft 365 / Outlook",
+      "host": "smtp.office365.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Use your full email as username. May require App Password if MFA is enabled. Admin may need to enable SMTP AUTH in Exchange admin center."
+    },
+    {
+      "name": "Amazon SES",
+      "host": "email-smtp.us-east-1.amazonaws.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Use SMTP credentials (NOT IAM access keys). Generate them in SES console → SMTP Settings. Change region in hostname as needed."
+    },
+    {
+      "name": "SendGrid",
+      "host": "smtp.sendgrid.net",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Username is always 'apikey' (literal text). Password is your SendGrid API key (starts with SG.). Also supports port 465 (Implicit SSL) and 2525."
+    },
+    {
+      "name": "Mailgun",
+      "host": "smtp.mailgun.org",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Username is your full Mailgun SMTP username (not API key). Find credentials in Mailgun dashboard → Sending → Domain Settings → SMTP credentials."
+    },
+    {
+      "name": "Postmark",
+      "host": "smtp.postmarkapp.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Username and password are both your Server API Token. Find it in your Postmark server settings."
+    },
+    {
+      "name": "Brevo (Sendinblue)",
+      "host": "smtp-relay.brevo.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Username is your Brevo account email. Password is your SMTP key (not your login password). Find at SMTP & API settings."
+    },
+    {
+      "name": "Mailjet",
+      "host": "in-v3.mailjet.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Username is your API Key (public). Password is your Secret Key. Find both at Account → API Keys."
+    },
+    {
+      "name": "SparkPost",
+      "host": "smtp.sparkpostmail.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Username is 'SMTP_Injection'. Password is a SparkPost API key with 'Send via SMTP' permission."
+    },
+    {
+      "name": "SMTP2GO",
+      "host": "mail.smtp2go.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Use the SMTP username and password from your SMTP2GO dashboard. Also supports ports 80, 25, 8025, 2525."
+    },
+    {
+      "name": "Zoho Mail",
+      "host": "smtp.zoho.com",
+      "port": 465,
+      "tls_mode": "implicit",
+      "auth_required": true,
+      "notes": "Use your full Zoho email as username. May require App Password. Also available on port 587 with STARTTLS."
+    },
+    {
+      "name": "Yahoo Mail",
+      "host": "smtp.mail.yahoo.com",
+      "port": 465,
+      "tls_mode": "implicit",
+      "auth_required": true,
+      "notes": "Requires App Password. Go to Account Security → Generate App Password. Also supports port 587."
+    },
+    {
+      "name": "iCloud Mail",
+      "host": "smtp.mail.me.com",
+      "port": 587,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Requires App-Specific Password. Generate at appleid.apple.com → Sign-In and Security → App-Specific Passwords."
+    },
+    {
+      "name": "Elastic Email",
+      "host": "smtp.elasticemail.com",
+      "port": 2525,
+      "tls_mode": "starttls",
+      "auth_required": true,
+      "notes": "Username is your account email. Password is your SMTP API key from Settings → SMTP."
+    },
+    {
+      "name": "Check Point Harmony Email (Cloud SMTP Relay)",
+      "host": "<region>.cp-mta.com",
+      "port": 25,
+      "tls_mode": "starttls",
+      "auth_required": false,
+      "notes": "IP-based authentication — no username/password. You must register your sending IP or CIDR range in the Harmony Email admin portal under Security Settings → Relay → Relay Sources. Requires STARTTLS (TLS 1.2 or 1.3). Also supports ports 465 and 587. Replace <region> with your relay hostname shown in the Harmony admin portal (e.g., us-east-1.cp-mta.com). Contact Check Point Support for available regions. You must configure MX, SPF (include:spfr.cpmails.com), and 5 DKIM records for your domain. DNS verification can take up to 72 hours. The envelope sender (MAIL FROM) is rewritten to your configured domain; the visible From header is preserved. This is an Early Access feature — contact Check Point Support to enable it."
+    },
+    {
+      "name": "Local Postfix (Linux)",
+      "host": "localhost",
+      "port": 25,
+      "tls_mode": "none",
+      "auth_required": false,
+      "notes": "Default local mail relay. No auth needed if configured for local submission. Check: systemctl status postfix"
+    },
+    {
+      "name": "Local Sendmail (Linux)",
+      "host": "127.0.0.1",
+      "port": 25,
+      "tls_mode": "none",
+      "auth_required": false,
+      "notes": "Traditional Unix MTA. No auth for local delivery. Check: systemctl status sendmail"
+    }
+  ]
+}

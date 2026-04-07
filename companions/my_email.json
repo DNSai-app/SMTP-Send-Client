@@ -1,0 +1,10 @@
+{
+  "_description": "Your email draft. Fill in these fields and load this file in the Send Wizard.",
+  "_instructions": "Edit the fields below, then choose Load from Companion File in the Send Wizard.",
+  "from_name": "Your Name",
+  "from_email": "you@yourdomain.com",
+  "to": "recipient@example.com",
+  "subject": "SMTP Test from My Server",
+  "body": "Hello,\n\nThis is a test email sent from my SMTP server.\n\nBest regards",
+  "content_type": "auto"
+}

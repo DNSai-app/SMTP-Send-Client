@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMTP Configuration Report</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f4f7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f4f4f7;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                    <!-- Header -->
+                    <tr>
+                        <td style="padding: 40px 40px 20px; text-align: center;">
+                            <h1 style="margin: 0; font-size: 22px; color: #1a1a2e; font-weight: 700;">SMTP Configuration Report</h1>
+                            <p style="margin: 8px 0 0; font-size: 14px; color: #6b7280;">Server Test Summary</p>
+                        </td>
+                    </tr>
+
+                    <!-- Status -->
+                    <tr>
+                        <td style="padding: 10px 40px 20px; text-align: center;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 auto; background-color: #ecfdf5; border-radius: 20px;">
+                                <tr>
+                                    <td style="padding: 8px 20px; font-size: 14px; color: #059669; font-weight: 600;">
+                                        &#10003; Connection Successful
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Configuration Table -->
+                    <tr>
+                        <td style="padding: 0 40px 30px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border: 1px solid #e5e7eb; border-radius: 6px; overflow: hidden;">
+                                <!-- Table Header -->
+                                <tr>
+                                    <td style="padding: 12px 16px; background-color: #1a1a2e; color: #ffffff; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; width: 40%;">
+                                        Setting
+                                    </td>
+                                    <td style="padding: 12px 16px; background-color: #1a1a2e; color: #ffffff; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        Value
+                                    </td>
+                                </tr>
+                                <!-- Rows -->
+                                <tr>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #f3f4f6;">SMTP Host</td>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #1a1a2e; font-weight: 600; border-bottom: 1px solid #f3f4f6;">{{SMTP_HOST}}</td>
+                                </tr>
+                                <tr style="background-color: #f9fafb;">
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #f3f4f6;">Port</td>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #1a1a2e; font-weight: 600; border-bottom: 1px solid #f3f4f6;">{{SMTP_PORT}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #f3f4f6;">TLS Mode</td>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #1a1a2e; font-weight: 600; border-bottom: 1px solid #f3f4f6;">{{TLS_MODE}}</td>
+                                </tr>
+                                <tr style="background-color: #f9fafb;">
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #f3f4f6;">From</td>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #1a1a2e; font-weight: 600; border-bottom: 1px solid #f3f4f6;">{{FROM_NAME}} &lt;{{FROM_EMAIL}}&gt;</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #f3f4f6;">To</td>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #1a1a2e; font-weight: 600; border-bottom: 1px solid #f3f4f6;">{{TO_EMAIL}}</td>
+                                </tr>
+                                <tr style="background-color: #f9fafb;">
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #f3f4f6;">Sent At</td>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #1a1a2e; font-weight: 600; border-bottom: 1px solid #f3f4f6;">{{DATETIME}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #6b7280;">Authentication</td>
+                                    <td style="padding: 10px 16px; font-size: 14px; color: #059669; font-weight: 600;">Enabled</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Next Steps -->
+                    <tr>
+                        <td style="padding: 0 40px 30px;">
+                            <h3 style="margin: 0 0 12px; font-size: 14px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">Next Steps</h3>
+                            <p style="font-size: 14px; color: #374151; line-height: 1.6; margin: 0;">
+                                Now that your SMTP connection is verified, check the email headers for SPF, DKIM, and DMARC authentication results. All three should show "pass" for optimal deliverability.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 20px 40px 30px; text-align: center; border-top: 1px solid #e8e8ed;">
+                            <p style="margin: 0; font-size: 12px; color: #9ca3af;">
+                                Generated by <strong>SMTP Send Client</strong> &mdash;
+                                <a href="https://dnsai.com" style="color: #3b82f6; text-decoration: none;">DNSai LLC</a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

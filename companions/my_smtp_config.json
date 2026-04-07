@@ -1,0 +1,13 @@
+{
+  "_description": "Your SMTP server configuration. Fill in these fields to quickly load your settings in the Send Wizard.",
+  "_instructions": "Edit the fields below. Then load this file in the wizard or use it to create a profile.",
+  "host": "smtp.example.com",
+  "port": 587,
+  "tls_mode": "starttls",
+  "require_tls": false,
+  "username": "your-smtp-username",
+  "password": "your-smtp-password",
+  "_port_options": "25 (standard/relay), 465 (implicit SSL), 587 (submission/STARTTLS), 2525 (alternative)",
+  "_tls_options": "starttls (port 587), implicit (port 465), none (port 25 local only)",
+  "_help": "See companions/smtp_providers.json for preconfigured provider settings"
+}
